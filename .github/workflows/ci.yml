@@ -1,0 +1,36 @@
+name: Python CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Install ruff
+        run: pip install ruff
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
+      - name: Test
+        run: python -m unittest discover -s tests -b -v
+      - name: Build plugin zip
+        run: python build_plugin.py
+      - name: Upload plugin zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: FixLandmarks-plugin
+          path: dist/*.zip

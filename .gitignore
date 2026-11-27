@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+
+# Build output
+dist/
+*(fixed).epub
+
+# macOS
+.DS_Store
+
+# Worktrees
+.worktrees/
+
+# Claude
+.claude/settings.local.json
